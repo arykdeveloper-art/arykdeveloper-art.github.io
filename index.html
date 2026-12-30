@@ -150,7 +150,7 @@
         <li>Contacts, photos, or microphone recordings</li>
         <li>Precise GPS location</li>
         <li>Account credentials or login information (the game has no account or login system)</li>
-        <li>Advertising identifiers collected by the developer itself for advertising or analytics purposes (when a release includes Google AdMob, Google&rsquo;s own processing of an advertising identifier is described in Section 9)</li>
+        <li>Advertising identifiers collected by the developer itself for advertising or analytics purposes (Google AdMob&rsquo;s own processing of an advertising identifier is described in Section 9)</li>
       </ul>
     </section>
 
@@ -175,6 +175,7 @@
         <li>Arena enemies defeated and bosses defeated.</li>
         <li>Daily reward streak and timestamps, daily mission progress and claims, achievements claimed, and reward chests.</li>
         <li>Settings, including language selection, difficulty mode, audio toggles and volumes, screen shake, and tutorial/onboarding completion.</li>
+        <li>Local rewarded-ad counters and progress, including daily free-coin ad counts, daily ad-unlock counts, and partially completed ad-unlock progress for eligible items.</li>
       </ul>
       <p>This saved data is not transmitted to a developer-operated server. The only copies outside the app&rsquo;s local storage are those created by Android platform backup or device transfer, as described in Section 5.</p>
     </section>
@@ -190,25 +191,25 @@
       </ul>
       <p>These probes send no game progress, account information, or other app content. However, like any internet request, they necessarily expose your device&rsquo;s IP address and basic transport metadata to the responding network endpoint and to network services involved in carrying the request. Connectivity-probe results are not stored on a developer server.</p>
       <h3>Permissions used</h3>
-      <p>The Android manifest for this release declares one permission:</p>
+      <p>The app&rsquo;s own Android manifest declares one permission:</p>
       <ul>
-        <li><code>android.permission.INTERNET</code> &mdash; a normal permission that does not prompt at install or runtime. It is used for the connectivity checks described above, so the game can pause when disconnected and resume when reconnected.</li>
+        <li><code>android.permission.INTERNET</code> &mdash; a normal permission that does not prompt at install or runtime. It is used for the connectivity checks described above (so the game can pause when disconnected and resume when reconnected) and to load and display Google AdMob advertisements (see Section 9).</li>
       </ul>
-      <p>No location, contacts, storage, camera, or microphone permission is declared by the game.</p>
+      <p>Third-party libraries included in the app, such as the Google Mobile Ads SDK, may declare additional normal permissions (such as network state and advertising ID access) that are merged into the final Android build automatically. No location, contacts, storage, camera, or microphone permission is declared by the game.</p>
     </section>
 
     <section id="s8">
       <h2><span class="num">8.</span>Third-Party Services</h2>
-      <p>The current release uses the following Flutter/Dart libraries for functionality on your device: <code>get</code> (state management and navigation), <code>flame</code> (game rendering), <code>audioplayers</code> (audio playback), <code>shared_preferences</code> (local saved data), and <code>cupertino_icons</code> (interface icons). In the game&rsquo;s own code, these libraries are used locally and are not used to collect or transmit personal information.</p>
-      <p>For internet reachability verification only, the app contacts Google (<code>clients3.google.com</code>, <code>8.8.8.8</code>, and <code>dns.google</code>) and Cloudflare (<code>1.1.1.1</code>) network endpoints, as described in Section 7. Those endpoints receive the IP address and basic transport metadata inherent in any internet request, and handle such requests under their own privacy policies.</p>
-      <p>When a release of WILDSTRIKE includes advertising, <strong>Google AdMob</strong>, provided by Google, is the third-party advertising service used to serve advertisements. The Google Mobile Ads SDK and Google&rsquo;s advertising services operate as described in Section 9 and under Google&rsquo;s own privacy policies.</p>
+      <p>The current release uses the following Flutter/Dart libraries for functionality on your device: <code>get</code> (state management and navigation), <code>flame</code> (game rendering), <code>audioplayers</code> (audio playback), <code>shared_preferences</code> (local saved data), <code>url_launcher</code> (opening external links in your browser or email app when you choose to follow them), <code>cupertino_icons</code> (interface icons), and <code>google_mobile_ads</code> (Google AdMob advertising). In the game&rsquo;s own code, the non-advertising libraries are used locally and are not used to collect or transmit personal information.</p>
+      <p>For internet reachability verification, the app contacts Google (<code>clients3.google.com</code>, <code>8.8.8.8</code>, and <code>dns.google</code>) and Cloudflare (<code>1.1.1.1</code>) network endpoints, as described in Section 7. Those endpoints receive the IP address and basic transport metadata inherent in any internet request, and handle such requests under their own privacy policies.</p>
+      <p>WILDSTRIKE integrates <strong>Google AdMob</strong> (via the Google Mobile Ads SDK), provided by Google, as the third-party advertising service used to serve advertisements. The Google Mobile Ads SDK and Google&rsquo;s advertising services operate as described in Section 9 and under Google&rsquo;s own privacy policies.</p>
       <p>The current release contains no third-party analytics, telemetry, or crash-reporting service operated by the developer.</p>
     </section>
 
     <section id="s9">
       <h2><span class="num">9.</span>Advertising and AdMob Disclosure</h2>
       <div class="notice">
-        <p><strong>Advertising by Google AdMob:</strong> When a release of WILDSTRIKE includes the Google Mobile Ads (AdMob) SDK, advertisements in that release are provided through <strong>Google AdMob</strong>, a third-party advertising service offered by Google. A build that does not include that SDK shows no AdMob advertisements. This website also publishes an <code>app-ads.txt</code> file authorising the developer&rsquo;s AdMob publisher account to sell advertising inventory associated with this app.</p>
+        <p><strong>Advertising by Google AdMob:</strong> WILDSTRIKE integrates the Google Mobile Ads (AdMob) SDK to serve advertisements through <strong>Google AdMob</strong>, a third-party advertising service offered by Google. Supported ad formats in the app include app open, banner, interstitial, and rewarded video ads. This website also publishes an <code>app-ads.txt</code> file authorising the developer&rsquo;s AdMob publisher account (<code>pub-4715282402256010</code>) to sell advertising inventory associated with this app.</p>
       </div>
       <h3>Information Google may collect and process for advertising</h3>
       <p>When AdMob serves an advertisement, Google and its partners may collect and process information used to deliver, measure, and secure advertising, which may include:</p>
@@ -242,7 +243,7 @@
       <p>WILDSTRIKE does not sell personal information. Saved game data is not shared with third parties for advertising or marketing.</p>
       <p>The only disclosures of information outside the app are:</p>
       <ul>
-        <li>Information processed by Google AdMob when advertisements are served, as described in Section 9;</li>
+        <li>Information processed by Google AdMob to load and serve advertisements, as described in Section 9;</li>
         <li>The connectivity-probe requests to the endpoints named in Section 7;</li>
         <li>Android platform backup or device transfer of locally saved data, when enabled on your device (Section 5); and</li>
         <li>Any information you choose to send by emailing the developer (Section 3).</li>
@@ -258,7 +259,7 @@
     <section id="s12">
       <h2><span class="num">12.</span>Children&rsquo;s Privacy</h2>
       <p>WILDSTRIKE does not ask players to create accounts or submit personal information, and it does not knowingly collect personal contact details from children inside the game.</p>
-      <p>Because the game requires an internet connection for connectivity checks (Section 7), parents and guardians may wish to review this policy before allowing a child to play. Parents or guardians with questions may contact the developer using the information in Section 16.</p>
+      <p>Because the game requires an internet connection for connectivity checks (Section 7) and integrates Google AdMob advertising (Section 9), parents and guardians may wish to review this policy and Google&rsquo;s privacy policies before allowing a child to play. Parents or guardians with questions may contact the developer using the information in Section 16.</p>
     </section>
 
     <section id="s13">
