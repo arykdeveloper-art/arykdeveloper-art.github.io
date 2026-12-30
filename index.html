@@ -150,7 +150,7 @@
         <li>Contacts, photos, or microphone recordings</li>
         <li>Precise GPS location</li>
         <li>Account credentials or login information (the game has no account or login system)</li>
-        <li>Advertising identifiers collected by the developer itself for advertising or analytics purposes (Google AdMob&rsquo;s own processing of an advertising identifier is described in Section 9)</li>
+        <li>Advertising identifiers collected or stored directly by the developer outside the integrated Google Mobile Ads SDK (processing of advertising identifiers and related data by Google AdMob is described in Section 9)</li>
       </ul>
     </section>
 
@@ -200,34 +200,34 @@
 
     <section id="s8">
       <h2><span class="num">8.</span>Third-Party Services</h2>
-      <p>The current release uses the following Flutter/Dart libraries for functionality on your device: <code>get</code> (state management and navigation), <code>flame</code> (game rendering), <code>audioplayers</code> (audio playback), <code>shared_preferences</code> (local saved data), <code>url_launcher</code> (opening external links in your browser or email app when you choose to follow them), <code>cupertino_icons</code> (interface icons), and <code>google_mobile_ads</code> (Google AdMob advertising). In the game&rsquo;s own code, the non-advertising libraries are used locally and are not used to collect or transmit personal information.</p>
+      <p>The current release uses the following verified Flutter/Dart dependencies: <code>get</code> (^4.7.3, state management and navigation), <code>flame</code> (^1.38.2, game rendering), <code>audioplayers</code> (^6.8.1, audio playback), <code>shared_preferences</code> (^2.5.6, local saved data), <code>url_launcher</code> (^6.3.3, opening external links in your browser or email app when you choose to follow them), <code>cupertino_icons</code> (^1.0.8, interface icons), and <code>google_mobile_ads</code> (^9.3.0, Google AdMob SDK integration). In the game&rsquo;s own code, the non-advertising libraries run locally and are not used to collect or transmit personal information.</p>
       <p>For internet reachability verification, the app contacts Google (<code>clients3.google.com</code>, <code>8.8.8.8</code>, and <code>dns.google</code>) and Cloudflare (<code>1.1.1.1</code>) network endpoints, as described in Section 7. Those endpoints receive the IP address and basic transport metadata inherent in any internet request, and handle such requests under their own privacy policies.</p>
-      <p>WILDSTRIKE integrates <strong>Google AdMob</strong> (via the Google Mobile Ads SDK), provided by Google, as the third-party advertising service used to serve advertisements. The Google Mobile Ads SDK and Google&rsquo;s advertising services operate as described in Section 9 and under Google&rsquo;s own privacy policies.</p>
+      <p>WILDSTRIKE integrates <strong>Google AdMob</strong> via the <code>google_mobile_ads</code> SDK, provided by Google, configured for Android in this build. In the current build configuration, test ads are enabled (<code>useTestAds = true</code>) using Google&rsquo;s official Android test App ID and test ad unit IDs; see Section 9 for full details on test-ad and live-ad processing, Google&rsquo;s policies, and developer responsibilities.</p>
       <p>The current release contains no third-party analytics, telemetry, or crash-reporting service operated by the developer.</p>
     </section>
 
     <section id="s9">
       <h2><span class="num">9.</span>Advertising and AdMob Disclosure</h2>
       <div class="notice">
-        <p><strong>Advertising by Google AdMob:</strong> WILDSTRIKE integrates the Google Mobile Ads (AdMob) SDK to serve advertisements through <strong>Google AdMob</strong>, a third-party advertising service offered by Google. Supported ad formats in the app include app open, banner, interstitial, and rewarded video ads. This website also publishes an <code>app-ads.txt</code> file authorising the developer&rsquo;s AdMob publisher account (<code>pub-4715282402256010</code>) to sell advertising inventory associated with this app.</p>
+        <p><strong>Google Mobile Ads (AdMob) Integration &amp; Current Test Configuration:</strong> The current Android build of WILDSTRIKE integrates the <strong>Google Mobile Ads (AdMob) SDK</strong> (<code>google_mobile_ads</code>) to support app open, banner, interstitial, and rewarded video ads. In the current configuration, <strong>test ads are enabled</strong> (<code>useTestAds = true</code>): the Android build uses Google&rsquo;s official Android test App ID (<code>ca-app-pub-3940256099942544~3347511713</code>) and official Android test ad unit IDs only, and production ad unit IDs are currently empty. No live monetised ads are served while <code>useTestAds</code> remains <code>true</code>. This website also publishes an <code>app-ads.txt</code> file authorising the developer&rsquo;s confirmed AdMob publisher account (<code>pub-4715282402256010</code>) for future live advertising inventory associated with this app.</p>
       </div>
-      <h3>Information Google may collect and process for advertising</h3>
-      <p>When AdMob serves an advertisement, Google and its partners may collect and process information used to deliver, measure, and secure advertising, which may include:</p>
+      <h3>Information collected and processed through AdMob</h3>
+      <p>The Google Mobile Ads SDK initializes on Android and sends standard ad requests (without custom targeting keywords added by the developer). When the SDK initializes, requests, or displays ads &mdash; including Google test ads during the current <code>useTestAds = true</code> configuration &mdash; Google and its partners may collect and process technical, diagnostic, and advertising-related data, which may include:</p>
       <ul>
-        <li>Your device&rsquo;s advertising identifier (on Android, the Android Advertising ID)</li>
-        <li>Device and app information, such as device model, operating system version, and app version</li>
+        <li>Your device&rsquo;s advertising identifier (on Android, the Android Advertising ID), where available under your device settings</li>
+        <li>Device and app information, such as device model, operating system version, screen information, and app version</li>
         <li>Your IP address and general, approximate location derived from it (for example, your country or city)</li>
-        <li>Information about advertisements shown or interacted with, such as ads viewed or clicked, ad frequency, and ad performance</li>
-        <li>Other information collected by the Google Mobile Ads SDK and similar technologies used for advertising, fraud prevention, and analytics by Google</li>
+        <li>Information about ad requests, ads shown, or interactions, such as ad format, frequency, and performance diagnostics</li>
+        <li>Other information processed by the Google Mobile Ads SDK for ad delivery, testing, fraud prevention, security, and measurement</li>
       </ul>
-      <p>This information is collected and processed by Google, not by the developer, and is subject to Google&rsquo;s privacy policies linked below. The developer does not receive your advertising identifier through AdMob. Saved game progress described in Sections 5 and 6 is not sent to Google for advertising.</p>
+      <p>Google processes this data in accordance with Google&rsquo;s privacy policies linked below. As the app developer, <strong>Aryan Gadhiya</strong> remains responsible for the decision to integrate the Google Mobile Ads SDK into WILDSTRIKE, for configuring ad settings (including test vs. production mode), for keeping this Privacy Policy and applicable Google Play Data Safety disclosures accurate, and for meeting applicable legal, platform, and consent requirements for the app. The developer does not receive your Android Advertising ID through AdMob, and saved game progress described in Sections 5 and 6 is not sent to Google for advertising.</p>
       <h3>Personalised and non-personalised advertising</h3>
-      <p>Google may show <strong>personalised advertising</strong> based on your advertising identifier and other information described above, where permitted. Google may also show <strong>non-personalised advertising</strong>, which is based on contextual information (such as the app or content being used) rather than a profile built from your activity across other apps and websites. Availability of personalised advertising may depend on your device settings, your choices, and applicable law.</p>
+      <p>When live ads are enabled in a future production Android release (after switching <code>useTestAds</code> to <code>false</code> with production ad unit IDs), Google may show <strong>personalised advertising</strong> based on your advertising identifier and other information described above, where permitted. Google may also show <strong>non-personalised advertising</strong>, which is based on contextual information (such as the app or content being used) rather than a profile built from your activity across other apps and websites. Availability of personalised advertising depends on your device settings, your choices, consent requirements where applicable, and applicable law. During the current <code>useTestAds = true</code> configuration, only Google test ad creatives are requested.</p>
       <h3>Your choices and privacy controls</h3>
       <ul>
         <li><strong>Reset or limit ad tracking:</strong> On Android, you can reset your advertising ID or limit ad tracking/opt out of personalised advertising in your device settings (typically under <strong>Settings &gt; Privacy &gt; Ads</strong>; exact wording may vary by device).</li>
         <li><strong>Google ad settings:</strong> You can manage ad personalisation through Google&rsquo;s <a href="https://myadcenter.google.com" target="_blank" rel="noopener">My Ad Center</a>.</li>
-        <li>Choosing to limit personalised advertising does not necessarily stop all advertising; non-personalised ads may still be shown.</li>
+        <li>Choosing to limit personalised advertising does not necessarily stop all advertising; non-personalised ads may still be shown when live ads are enabled.</li>
       </ul>
       <h3>Google&rsquo;s policies and further information</h3>
       <ul>
@@ -235,7 +235,7 @@
         <li>How Google uses information from sites or apps that use its services: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a></li>
         <li>How Google uses ad-related data and technologies in its advertising products: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">https://policies.google.com/technologies/ads</a></li>
       </ul>
-      <p>No other advertising network or analytics service is added by this disclosure. If a different advertising or analytics service is added in a future release, this policy will be updated accordingly.</p>
+      <p>No other advertising network or analytics service is included in this build. Before production ad unit IDs are enabled or if a different advertising, consent, or analytics service is added in a future release, this policy will be updated accordingly.</p>
     </section>
 
     <section id="s10">
@@ -243,7 +243,7 @@
       <p>WILDSTRIKE does not sell personal information. Saved game data is not shared with third parties for advertising or marketing.</p>
       <p>The only disclosures of information outside the app are:</p>
       <ul>
-        <li>Information processed by Google AdMob to load and serve advertisements, as described in Section 9;</li>
+        <li>Technical, diagnostic, and advertising-related data transmitted to and processed by Google through the integrated Google Mobile Ads (AdMob) SDK when initializing, requesting, or displaying ads on Android (including Google test ads while <code>useTestAds = true</code>), as described in Section 9;</li>
         <li>The connectivity-probe requests to the endpoints named in Section 7;</li>
         <li>Android platform backup or device transfer of locally saved data, when enabled on your device (Section 5); and</li>
         <li>Any information you choose to send by emailing the developer (Section 3).</li>
